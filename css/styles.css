@@ -1,0 +1,520 @@
+:root {
+  --color-bg: #0D121C;
+  --color-surface: #1C2333;
+  --color-footer: #1E293B;
+  --color-accent: #D6F98A;
+  --color-text: #FFFFFF;
+  --color-muted: #8A93A6;
+  --color-on-accent: #0D121C;
+  --color-error: #FF6B6B;
+
+  /* Bordes sutiles y radios */
+  --color-border: rgba(255, 255, 255, 0.12);
+  --radius-pill: 999px;
+  --radius-card: 24px;
+
+  /* Tipografía y espaciado */
+  --font-main: "Inter", system-ui, -apple-system, sans-serif;
+  --container-max: 1200px;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  padding-block: 3.5rem;
+}
+
+/* Ocultar visualmente etiquetas accesibles (.visually-hidden / .sr-only) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Riel centrado para todas las secciones */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Etiqueta superior ("Nosotros", "Cómo funciona", "Testimonios") */
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: rgba(214, 249, 138, 0.1);
+  border: 1px solid rgba(214, 249, 138, 0.25);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* =========================================
+   ESTADOS INTERACTIVOS 
+   ========================================= */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.8rem 1.6rem;
+  min-height: 44px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   FORMULARIOS
+   ========================================= */
+
+.pill-form {
+  max-width: 460px;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(214, 249, 138, 0.35);
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s ease;
+}
+
+/* El input ocupa el espacio sobrante sin bordes propios */
+.form-group input[type="email"] {
+  flex: 1;
+  min-width: 0; 
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  padding: 0.65rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group input[type="email"]::placeholder {
+  color: var(--color-muted);
+}
+
+.form-group input[type="email"]:focus-visible {
+  outline: none;
+}
+
+/* El anillo de foco y el borde de error iluminan toda la cápsula */
+.form-group:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.form-group:has(input[type="email"]:user-invalid) {
+  border-color: var(--color-error);
+}
+
+.form-group .btn-primary {
+  flex-shrink: 0;
+  padding: 0.7rem 1.4rem;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+.site-header {
+  padding-block: 1.25rem;
+  position: relative;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  font-size: 1.50rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Ocultamos el nav de escritorio en móvil */
+.desktop-nav {
+  display: none;
+}
+
+.mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu nav {
+  position: absolute;
+  top: 100%;
+  left: 1.25rem;
+  right: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  z-index: 20;
+}
+
+.mobile-menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero-section {
+  text-align: center;
+  background: radial-gradient(circle at top left, rgba(214, 249, 138, 0.14), transparent 55%);
+}
+
+.hero-section h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 auto 1.25rem;
+  max-width: 18ch;
+}
+
+.hero-section h1 span {
+  color: var(--color-accent);
+  display: block;
+}
+
+.hero-section p,
+.section-description {
+  color: var(--color-muted);
+  margin: 0 auto 2rem;
+  max-width: 56ch;
+}
+
+.hero-section .pill-form {
+  margin-inline: auto;
+}
+
+/* Grids */
+.about-grid,
+.services-grid,
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/* =========================================
+   NOSOTROS ABOUT
+   ========================================= */
+.about-image img {
+  width: 100%;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+/* =========================================
+   SERVICES
+   ========================================= */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.service-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  display: grid;
+  place-items: center;
+}
+
+.service-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.service-item p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   FAQ Y BOLETÍN
+   ========================================= */
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 1.15rem;
+}
+
+.faq-question {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  margin: 0.85rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   TESTIMONIOS
+   ========================================= */
+.testimonials-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.5rem;
+}
+
+.testimonial-card {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 1.75rem;
+}
+
+/* Tarjeta destacada (primera tarjeta como en referencia) */
+.testimonial-card:first-child {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.testimonial-header img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-header h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.testimonial-card blockquote {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.testimonials-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.dot-link {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dot-link:hover,
+.dot-link:focus-visible {
+  background-color: var(--color-accent);
+  transform: scale(1.15);
+}
+
+/* =========================================
+  FOOTER
+   ========================================= */
+.site-footer {
+  background-color: var(--color-footer);
+  padding-block: 2rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.footer-container,
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* =========================================
+  RESPONSIVE: TABLET Y ESCRITORIO
+   ========================================= */
+@media (min-width: 768px) {
+  /* Nosotros, Servicios y FAQ pasan de 1 a 2 columnas */
+  .about-grid,
+  .services-grid,
+  .faq-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+
+  /* Testimonios muestra 2 tarjetas en tablet */
+  .testimonial-card {
+    flex: 0 0 calc(50% - 0.625rem);
+  }
+
+  /* Footer en fila horizontal */
+  .footer-container,
+  .footer-links {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Header: oculta menú hamburguesa y muestra nav horizontal */
+  .mobile-menu {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: block;
+  }
+
+  .desktop-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* Testimonios muestra 3 tarjetas paralelas en escritorio */
+  .testimonial-card {
+    flex: 0 0 calc(33.333% - 0.85rem);
+  }
+}
